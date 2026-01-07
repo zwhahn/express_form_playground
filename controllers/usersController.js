@@ -2,7 +2,9 @@ const usersStorage = require("../storages/usersStorage");
 const { body, validationResult, matchedData } = require("express-validator");
 
 const alphaErr = "must only contain letters.";
-const lengthErr = "must be between 1 and 10 characters.";
+const nameLengthErr = "must be between 1 and 10 characters.";
+const ageErr = "must be between 18 and 120.";
+const bioLengthErr = "must be less than 200 characters.";
 
 const validateUser = [
   body("firstName")
@@ -10,14 +12,24 @@ const validateUser = [
     .isAlpha()
     .withMessage(`First name ${alphaErr}`)
     .isLength({ min: 1, max: 10 })
-    .withMessage(`First name ${lengthErr}`),
+    .withMessage(`First name ${nameLengthErr}`),
   body("lastName")
     .trim()
     .isAlpha()
     .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 1, max: 10 })
-    .withMessage(`Last name ${lengthErr}`),
+    .withMessage(`Last name ${nameLengthErr}`),
   body("email").trim().isEmail().withMessage(`Must be a valid email address`),
+  body("age")
+    .optional({ checkFalsy: true })
+    .trim()
+    .isInt({ min: 18, max: 120 })
+    .withMessage(`Age ${ageErr}`),
+  body("bio")
+    .optional({ checkFalsy: true })
+    .trim()
+    .isLength({ max: 200 })
+    .withMessage(` Bio ${bioLengthErr}`),
 ];
 
 exports.usersListGet = (req, res) => {
@@ -43,8 +55,8 @@ exports.usersCreatePost = [
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.addUser({ firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   },
 ];
@@ -69,8 +81,14 @@ exports.usersUpdatePost = [
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.updateUser(req.params.id, { firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.updateUser(req.params.id, {
+      firstName,
+      lastName,
+      email,
+      age,
+      bio,
+    });
     res.redirect("/");
   },
 ];
