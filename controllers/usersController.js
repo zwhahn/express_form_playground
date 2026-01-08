@@ -97,3 +97,20 @@ exports.usersDeletePost = (req, res) => {
   usersStorage.deleteUser(req.params.id);
   res.redirect("/");
 };
+
+exports.usersSearch = (req, res) => {
+  const email = req.query.email;
+  console.log(`email: ${email}`);
+  let user = null;
+
+  if (email) {
+    user = usersStorage.searchUsers(req.query.email);
+    console.log(`user: ${user}`);
+  }
+
+  res.render("searchUser", {
+    title: "Search Users",
+    user: user,
+    searched: Boolean(email),
+  });
+};

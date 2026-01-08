@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <%- include("partials/errors.ejs") %>
+    <form action="/search" method="get">
+      <label for="email">Email: </label>
+      <input type="email" name="email" id="email" required />
+      <button type="submit">Search</button>
+    </form>
+    <% if (searched && user) { %>
+      <p>
+        ID: <%= user.id %><br> 
+        Name: <%= user.firstName %> <%= user.lastName %><br>
+        Email: <%= user.email %><br> 
+        Age: <%= user.age %><br>
+        Bio: <%= user.bio %>
+      </p>
+    <% } else if (searched) { %>
+      <p>"No user found"</p> 
+    <% } %>
+    <a href="/"><button>Home</button></a>
+  </body>
+</html>

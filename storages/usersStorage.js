@@ -26,6 +26,14 @@ class UsersStorage {
   deleteUser(id) {
     delete this.storage[id];
   }
+
+  searchUsers(email) {
+    console.log(`email: ${email}`);
+    return Object.values(this.storage).find((user) => {
+      console.log(`user.email: ${user.email}`);
+      return user.email === email;
+    });
+  }
 }
 
 module.exports = new UsersStorage();
